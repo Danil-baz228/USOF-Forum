@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Общие стили === */
+body {
+  @apply bg-cover bg-center bg-no-repeat min-h-screen text-pink-100;
+
+  font-family: 'Segoe UI', sans-serif;
+}
+:root {
+  --accent-color: #ff2b80;
+  --accent-color-light: #f9a8d4;
+  --header-bg: #12001d;
+  --dropdown-bg: #1a0b25;
+
+  --pink-color: #ff2b80;
+  --blue-color: #4fd1ff;
+  --purple-color: #a855f7;
+  --green-color: #10b981;
+  --orange-color: #fb923c;
+}
+
+[data-theme="light"] {
+  --header-bg: #ffffff;
+  --dropdown-bg: #f8f8f8;
+  --accent-color-light: #ff80b3;
+  color: #111;
+  background-color: #fff;
+}
+
+[data-theme="dark"] {
+  --header-bg: #12001d;
+  --dropdown-bg: #1a0b25;
+  color: #fdf2f8;
+  background-color: #0a0110;
+}
+.input-pink {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background-color: var(--dropdown-bg);
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color-light);
+  outline: none;
+  transition: 0.3s;
+}
+.input-pink:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
+}
+
+.btn-pink {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--accent-color);
+  color: white;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.btn-pink:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, var(--header-bg), var(--dropdown-bg));
+}
+
+.auth-box {
+  background: var(--dropdown-bg);
+  padding: 40px;
+  border-radius: 20px;
+  width: 400px;
+}
+
+
+/* === Универсальные элементы === */
+input, button, textarea {
+  @apply outline-none transition-all duration-200;
+}
+
+/* === Аутентификация (Login / Register) === */
+.auth-container {
+  @apply min-h-screen flex items-center justify-center px-4 py-12 bg-gradient-to-b from-[#100019] to-[#1a002a];
+}
+
+.auth-box {
+  @apply w-full max-w-md bg-[#1a0b25]/80 backdrop-blur-lg border border-pink-700/30 rounded-2xl p-8 shadow-[0_0_25px_#ff2b80aa] text-pink-100;
+}
+
+.auth-box h2 {
+  @apply text-3xl font-bold mb-6 text-center text-pink-400 drop-shadow-[0_0_6px_#ff2b80];
+}
+
+.auth-box form {
+  @apply flex flex-col gap-4;
+}
+
+.auth-box input {
+  @apply bg-[#2a133d]/70 border border-pink-700/40 rounded px-4 py-2 placeholder-pink-400/50 text-pink-100 focus:border-pink-500 focus:ring-1 focus:ring-pink-500;
+}
+
+.auth-box button {
+  @apply bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 transition text-white font-semibold py-2 rounded-lg mt-4 shadow-[0_0_10px_#ff2b80aa] hover:shadow-[0_0_20px_#ff2b80];
+}
+
+.auth-box p {
+  @apply text-sm text-center mt-4 text-pink-300;
+}
+
+.auth-box a {
+  @apply text-pink-400 hover:underline hover:text-pink-300;
+}
+
+/* === Профиль === */
+.profile-page {
+  @apply min-h-screen px-6 py-20 bg-gradient-to-b from-[#0a0012] to-[#12001d] text-pink-100;
+}
+
+.profile-card {
+  @apply max-w-4xl mx-auto bg-[#1a0b25]/80 backdrop-blur-md border border-pink-700/40 rounded-2xl p-8 shadow-[0_0_30px_#ff2b80aa] flex flex-col items-center;
+}
+
+.profile-card h1 {
+  @apply text-3xl font-bold text-pink-400 mb-2 drop-shadow-[0_0_8px_#ff2b80];
+}
+
+.profile-card button {
+  @apply px-5 py-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:scale-105 transition rounded-xl shadow-[0_0_15px_#ff2b80aa] text-white font-medium mt-4;
+}
+
+.profile-card a {
+  @apply text-pink-300 underline hover:text-pink-200;
+}
+
+/* === Кнопки действий (глобально) === */
+.btn-pink {
+  @apply bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-lg px-4 py-2 shadow-[0_0_15px_#ff2b80aa] hover:shadow-[0_0_25px_#ff2b80] transition-transform hover:scale-105 font-semibold;
+}
+
+/* === Поля ввода (глобально) === */
+.input-pink {
+  @apply bg-[#2a133d]/70 border border-pink-700/40 rounded-lg px-4 py-2 text-pink-100 placeholder-pink-400/50 focus:border-pink-500 focus:ring-1 focus:ring-pink-500 outline-none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.animate-fadeIn {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
